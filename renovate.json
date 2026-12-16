@@ -1,6 +1,7 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended", "schedule:weekly", "group:allNonMajor"],
+  "minimumReleaseAge": "3 days",
   "packageRules": [
     {
       "description": "Patch and minor updates arrive as one PR and are auto-merged once CI passes; majors wait for review.",
