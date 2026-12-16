@@ -40,4 +40,4 @@ Auth: Bearer service token; the employer is implied by the token and is never an
 
 ## Release
 
-Pushing a tag (`v1.2.3` or `1.2.3`) runs `.github/workflows/publish.yml`: it calls `ci.yml`, sets the version from the tag with `uv version --frozen` (only in CI, so `pyproject.toml` stays at `0.1.0`), builds, and publishes to PyPI through trusted publishing (environment `pypi`). Dependabot groups patch and minor updates. Patch-only PRs auto-merge through `dependabot-automerge.yml`, so actions are pinned to exact versions (e.g. `@v7.0.1`), not major tags.
+Pushing a tag (`v1.2.3` or `1.2.3`) runs `.github/workflows/publish.yml`: it calls `ci.yml`, sets the version from the tag with `uv version --frozen` (only in CI, so `pyproject.toml` stays at `0.1.0`), builds, and publishes to PyPI through trusted publishing (environment `pypi`). Renovate (`renovate.json`, GitHub app) groups patch and minor updates into one weekly PR and auto-merges it once CI passes, so actions are pinned to exact versions (e.g. `@v7.0.1`), not major tags.
